@@ -16,7 +16,6 @@ return {
   },
   opts = {
     filetypes = { "markdown" },
-    ts_enabled = false,
     branch_length = 2,
   }
 }
