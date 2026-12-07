@@ -1,0 +1,116 @@
+*treegen.nvim*          Generate tree-like structure diagrams in Neovim
+
+==============================================================================
+CONTENTS                                                   *treegen-contents*
+
+    1. Introduction ....................................... |treegen-intro|
+    2. Requirements ....................................... |treegen-requirements|
+    3. Setup & Configuration .............................. |treegen-setup|
+    4. Usage .............................................. |treegen-usage|
+    5. Commands ........................................... |treegen-commands|
+    6. API ................................................ |treegen-api|
+    7. Health Check ....................................... |treegen-health|
+    8. License ............................................ |treegen-license|
+
+==============================================================================
+1. INTRODUCTION                                               *treegen-intro*
+                                                                    *treegen*
+
+treegen.nvim converts indented lists inside Markdown fenced code blocks into
+box-drawing tree structure diagrams.
+
+Example input: >markdown
+
+    ```tree
+    project
+      lua
+        treegen
+          init.lua
+          chars.lua
+      plugin
+        commands.lua
+    ```
+<
+Generated output: >markdown
+
+    ```tree
+    project
+    ├── lua
+    │   ╰── treegen
+    │       ├── init.lua
+    │       ╰── chars.lua
+    ╰── plugin
+        ╰── commands.lua
+    ```
+<
+==============================================================================
+2. REQUIREMENTS                                        *treegen-requirements*
+
+- Neovim >= 0.10
+- Optional: `nvim-telescope/telescope.nvim` for live tree previews in the
+  picker. Without Telescope, treegen.nvim falls back to |vim.ui.select()|.
+
+==============================================================================
+3. SETUP & CONFIGURATION                                      *treegen-setup*
+
+Call `require("treegen").setup(opts)` with your desired options. Below are
+the defaults: >lua
+
+    require("treegen").setup({
+      filetypes = { "markdown" },
+      ts_enabled = false,
+      branch_length = 2,
+    })
+<
+Options: ~
+- `filetypes` (`string[]`, default `{ "markdown" }`):
+  List of buffer filetypes where `:Treegen` is enabled.
+- `ts_enabled` (`boolean`, default `false`):
+  Reserved for future Tree-sitter integration.
+- `branch_length` (`integer`, default `2`):
+  Number of horizontal `─` characters used per tree branch.
+
+==============================================================================
+4. USAGE                                                      *treegen-usage*
+
+Open a Markdown file containing one or more fenced code blocks with indented
+entries, then run |:Treegen|.
+
+A picker will appear listing the code blocks in the current buffer (plus an
+"All code blocks" option when multiple blocks are present):
+- If `telescope.nvim` is installed, hovering an entry displays a live preview
+  of the generated tree.
+- Press `<CR>` to replace the selected code block's contents with the
+  generated tree diagram.
+
+==============================================================================
+5. COMMANDS                                                *treegen-commands*
+
+*:Treegen*
+    Scan the current buffer for fenced code blocks and open the selector UI
+    to convert one or all blocks into tree diagrams.
+
+==============================================================================
+6. API                                                          *treegen-api*
+
+*treegen.setup()*
+    `require("treegen").setup({opts})`
+    Merge user configuration options with the plugin defaults.
+
+*treegen.generate()*
+    `require("treegen").generate({bufnr})`
+    Scan `{bufnr}` (defaults to `0`, the current buffer) for fenced code
+    blocks and open the picker to convert them into tree diagrams.
+
+==============================================================================
+7. HEALTH CHECK                                              *treegen-health*
+
+Run `:checkhealth treegen` to verify your Neovim version, Telescope
+availability, and active configuration.
+
+==============================================================================
+8. LICENSE                                                  *treegen-license*
+
+GNU General Public License v3.0. See the `LICENSE` file for details.
+
+vim:tw=78:ts=8:noet:ft=help:norl:
