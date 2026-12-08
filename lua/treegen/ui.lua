@@ -30,11 +30,17 @@ local function format_item(item, total)
   return string.format("Lines %d-%d %s — %s", b.start_line, b.end_line, lang, first)
 end
 
+---@class SelectOpts
+---@field prompt_title? string
+---@field preview_title? string
+---@field prompt? string
+
 ---@param items SelectItem[]
 ---@param total integer
 ---@param get_preview fun(item: SelectItem): string[]
 ---@param on_choice fun(choice: SelectItem?)
-local function select_telescope(items, total, get_preview, on_choice)
+---@param opts? SelectOpts
+local function select_telescope(items, total, get_preview, on_choice, opts)
   local pickers = require("telescope.pickers")
   local finders = require("telescope.finders")
   local conf = require("telescope.config").values
@@ -44,7 +50,7 @@ local function select_telescope(items, total, get_preview, on_choice)
 
   pickers
     .new({}, {
-      prompt_title = "Treegen: Select Code Block",
+      prompt_title = (opts and opts.prompt_title) or "Treegen: Select Code Block",
       finder = finders.new_table({
         results = items,
         entry_maker = function(item)
@@ -58,7 +64,7 @@ local function select_telescope(items, total, get_preview, on_choice)
       }),
       sorter = conf.generic_sorter({}),
       previewer = previewers.new_buffer_previewer({
-        title = "Tree Preview",
+        title = (opts and opts.preview_title) or "Tree Preview",
         define_preview = function(self, entry)
           local lines = get_preview(entry.value)
           vim.api.nvim_buf_set_lines(self.state.bufnr, 0, -1, false, lines)
@@ -80,15 +86,16 @@ end
 ---@param total integer
 ---@param get_preview fun(item: SelectItem): string[]
 ---@param on_choice fun(choice: SelectItem?)
-function M.select(items, total, get_preview, on_choice)
+---@param opts? SelectOpts
+function M.select(items, total, get_preview, on_choice, opts)
   local ok = pcall(require, "telescope.pickers")
   if ok then
-    select_telescope(items, total, get_preview, on_choice)
+    select_telescope(items, total, get_preview, on_choice, opts)
     return
   end
 
   vim.ui.select(items, {
-    prompt = "Select code block to convert to tree:",
+    prompt = (opts and opts.prompt) or "Select code block to convert to tree:",
     format_item = function(item)
       return format_item(item, total)
     end,
