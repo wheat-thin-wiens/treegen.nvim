@@ -74,21 +74,42 @@ Options: ~
 4. USAGE                                                      *treegen-usage*
 
 Open a Markdown file containing one or more fenced code blocks with indented
-entries, then run |:Treegen|.
+entries.
 
-A picker will appear listing the code blocks in the current buffer (plus an
-"All code blocks" option when multiple blocks are present):
+To operate on the code block under your cursor:
+- Run `:Treegen add` to convert the code block into a tree diagram.
+- Run `:Treegen remove` to strip the tree-drawing characters back into plain
+  indented lines.
+
+To select from all code blocks in the buffer via the picker UI:
+- Run `:Treegen add ui` to choose one or all code blocks to convert into tree
+  diagrams.
+- Run `:Treegen remove ui` to choose one or all tree diagrams to strip back
+  into plain indented lines.
+
+When using the UI picker:
 - If `telescope.nvim` is installed, hovering an entry displays a live preview
-  of the generated tree.
-- Press `<CR>` to replace the selected code block's contents with the
-  generated tree diagram.
+  of the resulting output.
+- Press `<CR>` to apply the change to the selected code block(s).
 
 ==============================================================================
 5. COMMANDS                                                *treegen-commands*
 
 *:Treegen*
-    Scan the current buffer for fenced code blocks and open the selector UI
-    to convert one or all blocks into tree diagrams.
+    `:Treegen add`
+        Convert the fenced code block under the cursor into a tree diagram.
+
+    `:Treegen add ui`
+        Scan the current buffer for fenced code blocks and open the selector
+        UI to convert one or all blocks into tree diagrams.
+
+    `:Treegen remove`
+        Remove tree-drawing characters from the fenced code block under the
+        cursor, restoring plain indentation.
+
+    `:Treegen remove ui`
+        Scan the current buffer for fenced code blocks containing tree
+        diagrams and open the selector UI to strip one or all of them.
 
 ==============================================================================
 6. API                                                          *treegen-api*
@@ -97,10 +118,27 @@ A picker will appear listing the code blocks in the current buffer (plus an
     `require("treegen").setup({opts})`
     Merge user configuration options with the plugin defaults.
 
+*treegen.generate_at_cursor()*
+    `require("treegen").generate_at_cursor({bufnr})`
+    Convert the fenced code block under the cursor in `{bufnr}` (defaults to
+    `0`, the current buffer) into a tree diagram.
+
 *treegen.generate()*
     `require("treegen").generate({bufnr})`
     Scan `{bufnr}` (defaults to `0`, the current buffer) for fenced code
     blocks and open the picker to convert them into tree diagrams.
+
+*treegen.remove_at_cursor()*
+    `require("treegen").remove_at_cursor({bufnr})`
+    Strip tree-drawing characters from the fenced code block under the cursor
+    in `{bufnr}` (defaults to `0`, the current buffer), restoring plain
+    indentation.
+
+*treegen.remove()*
+    `require("treegen").remove({bufnr})`
+    Scan `{bufnr}` (defaults to `0`, the current buffer) for fenced code
+    blocks containing tree diagrams and open the picker to strip them back
+    into plain indented lines.
 
 ==============================================================================
 7. HEALTH CHECK                                              *treegen-health*

@@ -10,5 +10,8 @@ treegen-requirements	treegen.txt	/*treegen-requirements*
 treegen-setup	treegen.txt	/*treegen-setup*
 treegen-usage	treegen.txt	/*treegen-usage*
 treegen.generate()	treegen.txt	/*treegen.generate()*
+treegen.generate_at_cursor()	treegen.txt	/*treegen.generate_at_cursor()*
+treegen.nvim	treegen.txt	/*treegen.nvim*
+treegen.remove()	treegen.txt	/*treegen.remove()*
+treegen.remove_at_cursor()	treegen.txt	/*treegen.remove_at_cursor()*
 treegen.setup()	treegen.txt	/*treegen.setup()*
-treegen.txt	treegen.txt	/*treegen.txt*
