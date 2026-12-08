@@ -29,8 +29,10 @@ return {
 
 `treegen.nvim` allows you to create tree structures in code blocks in markdown files. 
 
-Use the `:Treegen` command and the plugin will search your file for code blocks. 
-It will present you with the Telescope Select UI for you to select which code block you would like to generate into a tree.
+- `:Treegen add` - Adds tree structure to code block under cursor
+- `:Treegen add ui` - Presents UI for selecting which code blocks receive tree structure
+- `:Treegen remove` - Removes tree structure from code block under cursor
+- `:Treegen remove ui` - Presents UI for selecting which code blocks to remove tree from
 
 ## Acknowledgements
 
